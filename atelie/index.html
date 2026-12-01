@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5eee6">
+<meta name="robots" content="noindex,nofollow">
+<title>Meu Ateliê</title>
+<style>
+:root{--bg:#f5eee6;--card:#fffdf9;--line:#e2d9ce;--ink:#383d34;--muted:#64665d;--sage:#dce4d6;--green:#54745b;--link:#365940;--rose:#92566a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:auto;padding:24px 16px 40px}
+h1{font:bold clamp(32px,7vw,42px)/1.1 Georgia,serif;margin:8px 0 4px}
+h2{font:bold 21px/1.25 Georgia,serif;margin:6px 0 0}
+a{color:var(--link)}
+header{background:var(--sage);border-radius:24px;padding:24px}
+.kicker{color:var(--muted);font-size:13px;letter-spacing:.08em}
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;flex-wrap:wrap}
+progress{width:100%;height:14px;accent-color:var(--green)}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{border:1px solid #b9c4b4;background:#f3f6f0;border-radius:999px;padding:6px 12px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.chip small{opacity:.75;margin-left:4px}
+input,select,button,a.action{font:inherit;border:1px solid #b9c4b4;border-radius:12px;padding:10px 12px;background:#fff;color:inherit;min-height:44px}
+button,a.action{cursor:pointer}
+a.action{display:inline-flex;align-items:center;text-decoration:none}
+button[aria-pressed=true]{background:var(--sage)}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;display:flex;flex-wrap:wrap;gap:8px}
+.bar input{flex:1 1 220px}
+.bar .grow{flex:1 1 auto}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column}
+.card.done{border-color:var(--green);box-shadow:inset 4px 0 0 var(--green)}
+.card.pick{outline:3px solid var(--rose);outline-offset:3px}
+.num{color:var(--rose);font-weight:bold;letter-spacing:.12em;font-size:13px}
+.muted{color:var(--muted);font-size:14px}
+.en{margin:2px 0 10px}
+.fig{margin:0 0 8px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fig button{display:block;width:100%;border:0;border-radius:0;padding:0;background:#fff;min-height:0}
+.fig img{display:block;width:100%;height:150px;object-fit:contain;padding:8px}
+.fig figcaption{font-size:12px;color:var(--muted);padding:4px 10px 6px;border-top:1px solid var(--line)}
+.noimg{height:150px;display:grid;place-items:center;text-align:center;font-size:14px;color:var(--muted);background:repeating-linear-gradient(45deg,#fbf7f1 0 10px,#f6f0e7 10px 20px);border-radius:12px;margin-bottom:8px;padding:12px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.actions .action,.actions button{font-size:14px;padding:8px 10px}
+.mark{flex:1}
+details{margin-top:10px;font-size:14px}
+summary{cursor:pointer;color:var(--link)}
+textarea{width:100%;min-height:70px;margin-top:6px;font:inherit;font-size:14px;border:1px solid #b9c4b4;border-radius:10px;padding:8px;background:#fff;color:inherit}
+.empty{padding:32px;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:18px}
+dialog{border:0;border-radius:18px;padding:0;max-width:min(680px,94vw);background:#fff}
+dialog::backdrop{background:rgba(40,44,36,.55)}
+dialog img{display:block;width:100%;max-height:75vh;object-fit:contain;padding:16px}
+dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}
+footer{margin:32px 0 0;line-height:1.6}
+footer details{margin-top:14px}
+footer ol{font-size:13px;color:var(--muted);padding-left:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:520px){header{padding:20px;border-radius:20px}.fig img,.noimg{height:130px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker">MOSTRUÁRIO PESSOAL • 80 PONTOS</div>
+  <h1>🪡 Meu Ateliê</h1>
+  <p style="margin:0">Um ponto de cada vez.</p>
+  <div class="count"><strong id="count"></strong><span class="muted" id="favs"></span></div>
+  <progress id="progress" max="80" value="0" aria-label="Pontos aprendidos"></progress>
+  <div class="cats" id="cats" role="group" aria-label="Progresso por categoria"></div>
+</header>
+
+<div class="bar">
+  <label class="sr" for="search">Buscar ponto</label>
+  <input id="search" type="search" placeholder="Buscar ponto (português ou inglês)…" autocomplete="off">
+  <label class="sr" for="status">Progresso</label>
+  <select id="status">
+    <option value="">Todos</option>
+    <option value="todo">A aprender</option>
+    <option value="done">Aprendidos</option>
+    <option value="fav">Favoritos</option>
+    <option value="notes">Com anotação</option>
+  </select>
+  <button type="button" id="pick">🎲 Próximo ponto</button>
+</div>
+
+<div class="tools">
+  <p id="result" class="muted" aria-live="polite" style="margin:0"></p>
+  <button type="button" id="clear" hidden>Limpar filtros</button>
+</div>
+
+<div id="grid" class="grid"></div>
+
+<footer>
+  <h2>Bibliotecas de referência</h2>
+  <a href="https://rsnstitchbank.org/" target="_blank" rel="noopener">Royal School of Needlework – Stitch Bank</a> ·
+  <a href="https://pumora.com/embroidery-stitch-lexicon/the-lexicon-of-embroidery-stitches/" target="_blank" rel="noopener">Pumora</a>
+
+  <h2 style="margin-top:24px">Meu progresso</h2>
+  <p class="muted">O progresso e as anotações ficam salvos neste navegador. Para não perder ao trocar de celular ou limpar o navegador, baixe uma cópia de vez em quando.</p>
+  <div class="actions">
+    <button type="button" id="export">⬇ Baixar cópia do progresso</button>
+    <label class="action" for="import">⬆ Restaurar cópia</label>
+    <input id="import" type="file" accept="application/json,.json" class="sr">
+  </div>
+  <p id="saveMsg" class="muted" aria-live="polite"></p>
+
+  <details>
+    <summary>Créditos das imagens</summary>
+    <p class="muted">Diagramas do Wikimedia Commons. Os pontos sem diagrama têm o botão “Ver imagens”, que abre uma busca.</p>
+    <ol id="credits"></ol>
+  </details>
+</footer>
+</main>
+
+<dialog id="zoom" aria-label="Diagrama ampliado">
+  <img id="zoomImg" alt="">
+  <div class="dh"><strong id="zoomTitle"></strong><button type="button" id="zoomClose">Fechar</button></div>
+</dialog>
+
+<script>
+const points = [{"id": 1, "pt": "Alinhavo", "en": "Running stitch", "cat": "Contorno", "img": {"src": "img/ponto-01.gif", "page": "https://commons.wikimedia.org/wiki/File:Running_stitch.gif", "lic": "Public domain", "author": "PKM", "file": "Running stitch.gif"}}, {"id": 2, "pt": "Atrás", "en": "Back stitch", "cat": "Contorno", "img": {"src": "img/ponto-02.gif", "page": "https://commons.wikimedia.org/wiki/File:Backstitch.gif", "lic": "Public domain", "author": "", "file": "Backstitch.gif"}}, {"id": 3, "pt": "Haste", "en": "Stem stitch", "cat": "Contorno", "img": {"src": "img/ponto-03.gif", "page": "https://commons.wikimedia.org/wiki/File:Stem_stitch.gif", "lic": "Public domain", "author": "", "file": "Stem stitch.gif"}}, {"id": 4, "pt": "Contorno", "en": "Outline stitch", "cat": "Contorno", "img": null}, {"id": 5, "pt": "Partido", "en": "Split stitch", "cat": "Contorno", "img": {"src": "img/ponto-05.gif", "page": "https://commons.wikimedia.org/wiki/File:Split_stitch.gif", "lic": "Public domain", "author": "Grace Christie (Mrs Archibald Christie)", "file": "Split stitch.gif"}}, {"id": 6, "pt": "Atrás enrolado", "en": "Whipped back stitch", "cat": "Contorno", "img": null}, {"id": 7, "pt": "Alinhavo enrolado", "en": "Whipped running stitch", "cat": "Contorno", "img": {"src": "img/ponto-07.gif", "page": "https://commons.wikimedia.org/wiki/File:Whipped_running_stitch.gif", "lic": "Public domain", "author": "Grace Christie", "file": "Whipped running stitch.gif"}}, {"id": 8, "pt": "Alinhavo entrelaçado", "en": "Laced running stitch", "cat": "Contorno", "img": null}, {"id": 9, "pt": "Pequinês", "en": "Pekinese stitch", "cat": "Contorno", "img": {"src": "img/ponto-09.gif", "page": "https://commons.wikimedia.org/wiki/File:Pekinese_stitch.gif", "lic": "Public domain", "author": "Grace Christie", "file": "Pekinese stitch.gif"}}, {"id": 10, "pt": "Cabo", "en": "Cable stitch", "cat": "Contorno", "img": null}, {"id": 11, "pt": "Corrente", "en": "Chain stitch", "cat": "Corrente", "img": {"src": "img/ponto-11.gif", "page": "https://commons.wikimedia.org/wiki/File:Chain_stitch.gif", "lic": "Public domain", "author": "Grace Christie (Mrs Archibald Christie)", "file": "Chain stitch.gif"}}, {"id": 12, "pt": "Corrente invertida", "en": "Reverse chain stitch", "cat": "Corrente", "img": null}, {"id": 13, "pt": "Corrente torcida", "en": "Twisted chain stitch", "cat": "Corrente", "img": null}, {"id": 14, "pt": "Corrente aberta", "en": "Open chain stitch", "cat": "Corrente", "img": null}, {"id": 15, "pt": "Corrente pesada", "en": "Heavy chain stitch", "cat": "Corrente", "img": {"src": "img/ponto-15.gif", "page": "https://commons.wikimedia.org/wiki/File:Heavy_chain_stitch.gif", "lic": "Public domain", "author": "Grace Christie", "file": "Heavy chain stitch.gif"}}, {"id": 16, "pt": "Corrente trançada", "en": "Braided chain stitch", "cat": "Corrente", "img": null}, {"id": 17, "pt": "Margarida", "en": "Detached chain stitch", "cat": "Corrente", "img": {"src": "img/ponto-17.gif", "page": "https://commons.wikimedia.org/wiki/File:Detached_chain_stitch.gif", "lic": "Public domain", "author": "Grace Christie", "file": "Detached chain stitch.gif"}}, {"id": 18, "pt": "Corrente dupla", "en": "Double chain stitch", "cat": "Corrente", "img": {"src": "img/ponto-18.gif", "page": "https://commons.wikimedia.org/wiki/File:Double_chain_stitch.gif", "lic": "Public domain", "author": "Grace Christie", "file": "Double chain stitch.gif"}}, {"id": 19, "pt": "Corrente em zigue-zague", "en": "Zigzag chain stitch", "cat": "Corrente", "img": null}, {"id": 20, "pt": "Corrente encadeada", "en": "Cable chain stitch", "cat": "Corrente", "img": {"src": "img/ponto-20.gif", "page": "https://commons.wikimedia.org/wiki/File:Cable_chain_stitch.gif", "lic": "Public domain", "author": "Grace Christie", "file": "Cable chain stitch.gif"}}, {"id": 21, "pt": "Cheio", "en": "Satin stitch", "cat": "Preenchimento", "img": {"src": "img/ponto-21.gif", "page": "https://commons.wikimedia.org/wiki/File:Satin_stitch.gif", "lic": "Public domain", "author": "", "file": "Satin stitch.gif"}}, {"id": 22, "pt": "Cheio acolchoado", "en": "Padded satin stitch", "cat": "Preenchimento", "img": null}, {"id": 23, "pt": "Matiz", "en": "Long and short stitch", "cat": "Preenchimento", "img": {"src": "img/ponto-23.gif", "page": "https://commons.wikimedia.org/wiki/File:Long-and-short-stitch.gif", "lic": "Public domain", "author": "Grace Christie (Mrs. Archibald H. Christie)", "file": "Long-and-short-stitch.gif"}}, {"id": 24, "pt": "Tijolinho", "en": "Brick stitch", "cat": "Preenchimento", "img": {"src": "img/ponto-24.gif", "page": "https://commons.wikimedia.org/wiki/File:Brick_stitch_shading.gif", "lic": "Public domain", "author": "", "file": "Brick stitch shading.gif"}}, {"id": 25, "pt": "Semente", "en": "Seed stitch", "cat": "Preenchimento", "img": {"src": "img/ponto-25.gif", "page": "https://commons.wikimedia.org/wiki/File:Dot_stitch.gif", "lic": "Public domain", "author": "Grace Christie (Mrs Archibald Christie)", "file": "Dot stitch.gif"}}, {"id": 26, "pt": "Arroz", "en": "Rice stitch", "cat": "Preenchimento", "img": null}, {"id": 27, "pt": "Treliça", "en": "Trellis filling stitch", "cat": "Preenchimento", "img": null}, {"id": 28, "pt": "Fios lançados", "en": "Laid work", "cat": "Preenchimento", "img": {"src": "img/ponto-28.gif", "page": "https://commons.wikimedia.org/wiki/File:Laid_work.gif", "lic": "Public domain", "author": "", "file": "Laid work.gif"}}, {"id": 29, "pt": "Cheio intercalado", "en": "Encroaching satin stitch", "cat": "Preenchimento", "img": {"src": "img/ponto-29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Encroachng_satin_stitch.jpg", "lic": "Public domain", "author": "PKM", "file": "Encroachng satin stitch.jpg"}}, {"id": 30, "pt": "Burden", "en": "Burden stitch", "cat": "Preenchimento", "img": null}, {"id": 31, "pt": "Nó francês", "en": "French knot", "cat": "Nós e relevo", "img": {"src": "img/ponto-31.gif", "page": "https://commons.wikimedia.org/wiki/File:French_knots.gif", "lic": "Public domain", "author": "Grace Christie", "file": "French knots.gif"}}, {"id": 32, "pt": "Nó colonial", "en": "Colonial knot", "cat": "Nós e relevo", "img": null}, {"id": 33, "pt": "Rococó", "en": "Bullion knot", "cat": "Nós e relevo", "img": {"src": "img/ponto-33.gif", "page": "https://commons.wikimedia.org/wiki/File:Bullion_knots.gif", "lic": "Public domain", "author": "Grace Christie", "file": "Bullion knots.gif"}}, {"id": 34, "pt": "Laçada", "en": "Cast on stitch", "cat": "Nós e relevo", "img": null}, {"id": 35, "pt": "Laçada dupla", "en": "Double cast on stitch", "cat": "Nós e relevo", "img": null}, {"id": 36, "pt": "Drizzle", "en": "Drizzle stitch", "cat": "Nós e relevo", "img": null}, {"id": 37, "pt": "Palestrina", "en": "Palestrina stitch", "cat": "Nós e relevo", "img": {"src": "img/ponto-37.gif", "page": "https://commons.wikimedia.org/wiki/File:Double_knot_stitch.gif", "lic": "Public domain", "author": "Grace Christie (Mrs Archibald Christie)", "file": "Double knot stitch.gif"}}, {"id": 38, "pt": "Coral", "en": "Coral stitch", "cat": "Nós e relevo", "img": {"src": "img/ponto-38.gif", "page": "https://commons.wikimedia.org/wiki/File:Coral_stitch.gif", "lic": "Public domain", "author": "Grace Christie", "file": "Coral stitch.gif"}}, {"id": 39, "pt": "Nó turco", "en": "Turkey work", "cat": "Nós e relevo", "img": null}, {"id": 40, "pt": "Corrente com nós", "en": "Knotted chain stitch", "cat": "Nós e relevo", "img": null}, {"id": 41, "pt": "Espinha de peixe", "en": "Fishbone stitch", "cat": "Folhas e flores", "img": {"src": "img/ponto-41.gif", "page": "https://commons.wikimedia.org/wiki/File:Fishbone_stitch.gif", "lic": "Public domain", "author": "Grace Christie (Mrs Archibald Christie)", "file": "Fishbone stitch.gif"}}, {"id": 42, "pt": "Espinha de peixe em relevo", "en": "Raised fishbone stitch", "cat": "Folhas e flores", "img": {"src": "img/ponto-42.gif", "page": "https://commons.wikimedia.org/wiki/File:Raised_fishbone_stitch.gif", "lic": "Public domain", "author": "Grace Christie", "file": "Raised fishbone stitch.gif"}}, {"id": 43, "pt": "Mosca", "en": "Fly stitch", "cat": "Folhas e flores", "img": null}, {"id": 44, "pt": "Pena", "en": "Feather stitch", "cat": "Folhas e flores", "img": {"src": "img/ponto-44.gif", "page": "https://commons.wikimedia.org/wiki/File:Feather_stitch2.gif", "lic": "Public domain", "author": "Grace Christie (Mrs Archibald Christie)", "file": "Feather stitch2.gif"}}, {"id": 45, "pt": "Pena duplo", "en": "Double feather stitch", "cat": "Folhas e flores", "img": {"src": "img/ponto-45.gif", "page": "https://commons.wikimedia.org/wiki/File:Double_feather_stitch.gif", "lic": "Public domain", "author": "Grace Christie (Mrs Archibald Christie)", "file": "Double feather stitch.gif"}}, {"id": 46, "pt": "Pena fechado", "en": "Closed feather stitch", "cat": "Folhas e flores", "img": {"src": "img/ponto-46.gif", "page": "https://commons.wikimedia.org/wiki/File:Closed_feather_stitch.gif", "lic": "Public domain", "author": "", "file": "Closed feather stitch.gif"}}, {"id": 47, "pt": "Samambaia", "en": "Fern stitch", "cat": "Folhas e flores", "img": {"src": "img/ponto-47.gif", "page": "https://commons.wikimedia.org/wiki/File:Fern_stitch.gif", "lic": "Public domain", "author": "Grace Christie (Mrs Archibald Christie)", "file": "Fern stitch.gif"}}, {"id": 48, "pt": "Rosa tecida", "en": "Woven wheel stitch", "cat": "Folhas e flores", "img": null}, {"id": 49, "pt": "Teia de aranha enrolada", "en": "Ribbed spider web stitch", "cat": "Folhas e flores", "img": null}, {"id": 50, "pt": "Picô tecido", "en": "Woven picot stitch", "cat": "Folhas e flores", "img": null}, {"id": 51, "pt": "Caseado", "en": "Blanket stitch", "cat": "Bordas", "img": {"src": "img/ponto-51.gif", "page": "https://commons.wikimedia.org/wiki/File:Buttonhole_stitch.gif", "lic": "Public domain", "author": "Grace Christie (Mrs Archibald Christie)", "file": "Buttonhole stitch.gif"}}, {"id": 52, "pt": "Caseado fechado", "en": "Closed blanket stitch", "cat": "Bordas", "img": null}, {"id": 53, "pt": "Caseado cruzado", "en": "Crossed blanket stitch", "cat": "Bordas", "img": null}, {"id": 54, "pt": "Caseado duplo", "en": "Double blanket stitch", "cat": "Bordas", "img": null}, {"id": 55, "pt": "Caseado com nó", "en": "Knotted buttonhole stitch", "cat": "Bordas", "img": null}, {"id": 56, "pt": "Caseado solto", "en": "Detached buttonhole stitch", "cat": "Bordas", "img": {"src": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Detached_buttonhole_stitch.gif", "page": "https://commons.wikimedia.org/wiki/File:Detached_buttonhole_stitch.gif", "lic": "Public domain", "author": "", "file": "Detached buttonhole stitch.gif"}}, {"id": 57, "pt": "Espinha", "en": "Herringbone stitch", "cat": "Bordas", "img": {"src": "img/ponto-57.jpg", "page": "https://commons.wikimedia.org/wiki/File:Herringbone_stitch.jpg", "lic": "Public domain", "author": "PKM", "file": "Herringbone stitch.jpg"}}, {"id": 58, "pt": "Espinha duplo", "en": "Double herringbone stitch", "cat": "Bordas", "img": {"src": "img/ponto-58.jpg", "page": "https://commons.wikimedia.org/wiki/File:Doppelter_Hexenstich.jpg", "lic": "CC BY-SA 4.0", "author": "FriedeWie", "file": "Doppelter Hexenstich.jpg"}}, {"id": 59, "pt": "Espinha fechado", "en": "Closed herringbone stitch", "cat": "Bordas", "img": {"src": "img/ponto-59.jpg", "page": "https://commons.wikimedia.org/wiki/File:Geschlossener_Hexenstich.jpg", "lic": "CC BY-SA 4.0", "author": "FriedeWie", "file": "Geschlossener Hexenstich.jpg"}}, {"id": 60, "pt": "Espinha entrelaçado", "en": "Laced herringbone stitch", "cat": "Bordas", "img": null}, {"id": 61, "pt": "Cruz", "en": "Cross stitch", "cat": "Geométricos", "img": {"src": "img/ponto-61.png", "page": "https://commons.wikimedia.org/wiki/File:Cross-stitch.png", "lic": "CC BY 2.5", "author": "", "file": "Cross-stitch.png"}}, {"id": 62, "pt": "Cruz duplo", "en": "Smyrna cross stitch", "cat": "Geométricos", "img": null}, {"id": 63, "pt": "Estrela", "en": "Star stitch", "cat": "Geométricos", "img": null}, {"id": 64, "pt": "Olho argelino", "en": "Algerian eye stitch", "cat": "Geométricos", "img": {"src": "https://upload.wikimedia.org/wikipedia/commons/0/06/Algerian_eye_stitch.gif", "page": "https://commons.wikimedia.org/wiki/File:Algerian_eye_stitch.gif", "lic": "Public domain", "author": "PKM", "file": "Algerian eye stitch.gif"}}, {"id": 65, "pt": "Chevron", "en": "Chevron stitch", "cat": "Geométricos", "img": {"src": "https://upload.wikimedia.org/wikipedia/commons/0/08/Chevron_stitch.gif", "page": "https://commons.wikimedia.org/wiki/File:Chevron_stitch.gif", "lic": "Public domain", "author": "Grace Christie", "file": "Chevron stitch.gif"}}, {"id": 66, "pt": "Seta", "en": "Arrowhead stitch", "cat": "Geométricos", "img": {"src": "img/ponto-66.gif", "page": "https://commons.wikimedia.org/wiki/File:Arrowhead_stitch.gif", "lic": "Public domain", "author": "Grace Christie (Mrs Archibald Christie)", "file": "Arrowhead stitch.gif"}}, {"id": 67, "pt": "Cretense", "en": "Cretan stitch", "cat": "Geométricos", "img": {"src": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Cretan_stitch2.gif", "page": "https://commons.wikimedia.org/wiki/File:Cretan_stitch2.gif", "lic": "Public domain", "author": "", "file": "Cretan stitch2.gif"}}, {"id": 68, "pt": "Cretense fechado", "en": "Closed Cretan stitch", "cat": "Geométricos", "img": null}, {"id": 69, "pt": "Feixe", "en": "Sheaf stitch", "cat": "Geométricos", "img": null}, {"id": 70, "pt": "Espiga de trigo", "en": "Wheat ear stitch", "cat": "Geométricos", "img": {"src": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Wheatear_stitch.gif", "page": "https://commons.wikimedia.org/wiki/File:Wheatear_stitch.gif", "lic": "Public domain", "author": "Grace Christie", "file": "Wheatear stitch.gif"}}, {"id": 71, "pt": "Aplicação", "en": "Couching stitch", "cat": "Avançados", "img": {"src": "https://upload.wikimedia.org/wikipedia/commons/7/76/Couching.gif", "page": "https://commons.wikimedia.org/wiki/File:Couching.gif", "lic": "Public domain", "author": "Grace Christie (Mrs Archibald Christie)", "file": "Couching.gif"}}, {"id": 72, "pt": "Bokhara", "en": "Bokhara couching", "cat": "Avançados", "img": {"src": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Bokhara_couching.gif", "page": "https://commons.wikimedia.org/wiki/File:Bokhara_couching.gif", "lic": "Public domain", "author": "Grace Christie (Mrs Archibald Christie)", "file": "Bokhara couching.gif"}}, {"id": 73, "pt": "Romeno", "en": "Romanian couching", "cat": "Avançados", "img": {"src": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Roumanian_couching.gif", "page": "https://commons.wikimedia.org/wiki/File:Roumanian_couching.gif", "lic": "Public domain", "author": "Grace Christie (Mrs Archibald Christie)", "file": "Roumanian couching.gif"}}, {"id": 74, "pt": "Haste em relevo", "en": "Raised stem stitch", "cat": "Avançados", "img": null}, {"id": 75, "pt": "Barra tecida", "en": "Woven bar stitch", "cat": "Avançados", "img": null}, {"id": 76, "pt": "Treliça tecida", "en": "Woven trellis stitch", "cat": "Avançados", "img": null}, {"id": 77, "pt": "Faixa entrelaçada", "en": "Interlaced band stitch", "cat": "Avançados", "img": {"src": "https://upload.wikimedia.org/wikipedia/commons/9/92/Interlaced_band_stitch.gif", "page": "https://commons.wikimedia.org/wiki/File:Interlaced_band_stitch.gif", "lic": "Public domain", "author": "Grace Christie", "file": "Interlaced band stitch.gif"}}, {"id": 78, "pt": "Haste português", "en": "Portuguese knotted stem stitch", "cat": "Avançados", "img": null}, {"id": 79, "pt": "Basco", "en": "Basque stitch", "cat": "Avançados", "img": null}, {"id": 80, "pt": "Armênio", "en": "Armenian edging stitch", "cat": "Avançados", "img": {"src": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Armenian_edge.gif", "page": "https://commons.wikimedia.org/wiki/File:Armenian_edge.gif", "lic": "Public domain", "author": "Grace Christie", "file": "Armenian edge.gif"}}];
+const KEY = 'meu-atelie-v1';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch {}
+let cat = '';
+let picked = null;
+const cats = [...new Set(points.map(p => p.cat))];
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch { return false; }
+}
+const st = id => state[id] || {};
+
+function renderHeader() {
+  const done = points.filter(p => st(p.id).done).length;
+  const favs = points.filter(p => st(p.id).fav).length;
+  $('count').textContent = `${done} de ${points.length} pontos aprendidos`;
+  $('favs').textContent = favs ? `★ ${favs} favorito${favs > 1 ? 's' : ''}` : '';
+  $('progress').value = done;
+  $('cats').innerHTML = ['', ...cats].map(c => {
+    const list = c ? points.filter(p => p.cat === c) : points;
+    const d = list.filter(p => st(p.id).done).length;
+    return `<button type="button" class="chip" data-cat="${esc(c)}" aria-pressed="${cat === c}">${c ? esc(c) : 'Todas'}<small>${d}/${list.length}</small></button>`;
+  }).join('');
+}
+
+function filtered() {
+  const q = norm($('search').value.trim());
+  const f = $('status').value;
+  return points.filter(p => {
+    const s = st(p.id);
+    if (q && !norm(`${p.pt} ${p.en} ${p.id} ${s.note || ''}`).includes(q)) return false;
+    if (cat && p.cat !== cat) return false;
+    if (f === 'todo') return !s.done;
+    if (f === 'done') return !!s.done;
+    if (f === 'fav') return !!s.fav;
+    if (f === 'notes') return !!(s.note && s.note.trim());
+    return true;
+  });
+}
+
+function card(p) {
+  const s = st(p.id);
+  const qEn = encodeURIComponent(`${p.en} hand embroidery tutorial`);
+  const qPt = encodeURIComponent(`ponto ${p.pt} bordado livre passo a passo`);
+  const img = p.img
+    ? `<figure class="fig"><button type="button" data-zoom="${p.id}" aria-label="Ampliar diagrama do ponto ${esc(p.pt)}"><img src="${esc(p.img.src)}" alt="Diagrama do ponto ${esc(p.pt)} (${esc(p.en)})" loading="lazy" decoding="async"></button><figcaption>Diagrama: <a href="${esc(p.img.page)}" target="_blank" rel="noopener">Wikimedia Commons</a> · ${esc(p.img.lic || '')}</figcaption></figure>`
+    : `<div class="noimg">Ainda sem diagrama aqui.<br>Use “Ver imagens” 👇</div>`;
+  return `<article class="card${s.done ? ' done' : ''}${picked === p.id ? ' pick' : ''}" id="p${p.id}">
+    <div class="num">${String(p.id).padStart(2, '0')} · ${esc(p.cat)}</div>
+    <h2>${esc(p.pt)}</h2>
+    <p class="muted en">${esc(p.en)}</p>
+    ${img}
+    <div class="actions">
+      <a class="action" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${qPt}">▶ Vídeo PT</a>
+      <a class="action" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${qEn}">▶ Vídeo EN</a>
+      <a class="action" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.en + ' embroidery')}">Ver imagens</a>
+    </div>
+    <div class="actions">
+      <button type="button" class="mark" data-toggle="done" data-id="${p.id}" aria-pressed="${!!s.done}">${s.done ? '✓ Aprendido' : 'Marcar aprendido'}</button>
+      <button type="button" data-toggle="fav" data-id="${p.id}" aria-pressed="${!!s.fav}" aria-label="Favorito">${s.fav ? '★' : '☆'}</button>
+    </div>
+    <details${s.note ? ' open' : ''}>
+      <summary>${s.note ? 'Minhas anotações' : 'Anotar (linha, agulha, dicas…)'}</summary>
+      <label class="sr" for="n${p.id}">Anotações sobre ${esc(p.pt)}</label>
+      <textarea id="n${p.id}" data-note="${p.id}" placeholder="Ex.: 2 fios de meada, bastidor de 15 cm…">${esc(s.note || '')}</textarea>
+    </details>
+  </article>`;
+}
+
+function render() {
+  renderHeader();
+  const list = filtered();
+  $('result').textContent = `${list.length} ${list.length === 1 ? 'ponto encontrado' : 'pontos encontrados'}`;
+  $('clear').hidden = !($('search').value || $('status').value || cat);
+  $('grid').innerHTML = list.length
+    ? list.map(card).join('')
+    : `<div class="empty">Nenhum ponto com esses filtros.<br><button type="button" id="clear2" style="margin-top:12px">Limpar filtros</button></div>`;
+}
+
+function clearFilters() { $('search').value = ''; $('status').value = ''; cat = ''; render(); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-toggle],[data-cat],[data-zoom],#clear,#clear2');
+  if (!t) return;
+  if (t.dataset.toggle) {
+    const id = +t.dataset.id, k = t.dataset.toggle;
+    state[id] = { ...st(id), [k]: !st(id)[k] };
+    save(); render();
+    const again = document.querySelector(`[data-toggle="${k}"][data-id="${id}"]`);
+    if (again) again.focus();
+  } else if (t.dataset.cat !== undefined) {
+    cat = t.dataset.cat; render();
+  } else if (t.dataset.zoom) {
+    const p = points.find(x => x.id === +t.dataset.zoom);
+    $('zoomImg').src = p.img.full || p.img.src;
+    $('zoomImg').alt = `Diagrama do ponto ${p.pt}`;
+    $('zoomTitle').textContent = `${p.pt} · ${p.en}`;
+    $('zoom').showModal();
+  } else {
+    clearFilters();
+  }
+});
+
+let noteTimer;
+document.addEventListener('input', e => {
+  const n = e.target.dataset && e.target.dataset.note;
+  if (!n) return;
+  clearTimeout(noteTimer);
+  const id = +n, v = e.target.value;
+  noteTimer = setTimeout(() => { state[id] = { ...st(id), note: v }; save(); }, 400);
+});
+
+for (const id of ['search', 'status']) $(id).addEventListener('input', render);
+
+$('pick').addEventListener('click', () => {
+  const pool = points.filter(p => !st(p.id).done && (!cat || p.cat === cat));
+  if (!pool.length) { $('result').textContent = 'Você já aprendeu todos os pontos desta seleção! 🎉'; return; }
+  picked = pool[Math.floor(Math.random() * pool.length)].id;
+  $('search').value = ''; $('status').value = '';
+  render();
+  const el = $('p' + picked);
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.querySelector('.mark').focus({ preventScroll: true });
+});
+
+$('zoomClose').addEventListener('click', () => $('zoom').close());
+$('zoom').addEventListener('click', e => { if (e.target === $('zoom')) $('zoom').close(); });
+
+$('export').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify({ app: 'meu-atelie', version: 1, savedAt: new Date().toISOString(), state }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `meu-atelie-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  $('saveMsg').textContent = 'Cópia baixada.';
+});
+
+$('import').addEventListener('change', async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    const s = data && data.state;
+    if (!s || typeof s !== 'object') throw new Error();
+    if (!confirm('Substituir o progresso atual por esta cópia?')) return;
+    state = s;
+    $('saveMsg').textContent = save() ? 'Progresso restaurado.' : 'Restaurado, mas este navegador não está salvando.';
+    render();
+  } catch {
+    $('saveMsg').textContent = 'Esse arquivo não é uma cópia do Meu Ateliê.';
+  } finally { e.target.value = ''; }
+});
+
+$('credits').innerHTML = points.filter(p => p.img).map(p =>
+  `<li>${esc(p.pt)}: <a href="${esc(p.img.page)}" target="_blank" rel="noopener">${esc(p.img.file)}</a>${p.img.author ? ', ' + esc(p.img.author) : ''} (${esc(p.img.lic || 'ver página')})</li>`).join('');
+
+if (!save()) $('saveMsg').textContent = 'Atenção: este navegador não está salvando o progresso (janela anônima?).';
+render();
+</script>
+</body>
+</html>
