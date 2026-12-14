@@ -267,6 +267,15 @@ em{font-style:italic;font-weight:400;color:var(--wood)}
 .dot--sel{background:var(--forest)}
 .dot--off{background:repeating-linear-gradient(135deg,#ccc 0 2px,#eee 2px 4px)}
 .dot--hol{background:var(--wood)}
+.dot--promo{background:var(--moss)}
+.cal__day.is-promo .cal__p{color:var(--moss);font-weight:600}
+.cal__legend{flex-wrap:wrap;row-gap:6px}
+.bform__break{font-size:.78rem;color:var(--muted);margin-top:-10px;padding:0 4px}
+.promo{margin-top:26px;border:1px solid rgba(228,172,47,.55);background:rgba(228,172,47,.1);border-radius:18px;padding:18px 20px}
+.promo__tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sun);margin:0 0 4px}
+.promo__title{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:0 0 8px;color:#fff}
+.promo p{color:rgba(255,255,255,.88);font-size:.95rem;line-height:1.5;margin:0 0 8px}
+.promo small{display:block;color:rgba(255,255,255,.65);font-size:.78rem;line-height:1.4}
 .bform__summary{display:flex;flex-direction:column;gap:16px}
 .bform__dates{display:grid;grid-template-columns:1fr 1fr .7fr;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .bform__dates>div{padding:10px 14px;border-right:1px solid var(--line)}

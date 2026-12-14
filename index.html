@@ -336,7 +336,13 @@
     <div class="booking__text">
       <p class="eyebrow eyebrow--light reveal">Reserva</p>
       <h2 class="h2 h2--light reveal">Escolha suas datas.<br><em>A gente cuida do resto.</em></h2>
-      <p class="lead lead--light reveal">Selecione o período no calendário e mande para a gente pelo WhatsApp. A diária é R$ 530 e, em feriados, R$ 1.000. O valor de cada noite aparece no calendário.</p>
+      <p class="lead lead--light reveal">Selecione o período no calendário e mande para a gente pelo WhatsApp. A diária é R$ 570 e, em feriados, R$ 1.000. Toda reserva tem uma taxa de limpeza de R$ 100, cobrada uma vez só. O valor de cada noite aparece no calendário.</p>
+      <div class="promo reveal">
+        <p class="promo__tag">A partir de janeiro</p>
+        <h3 class="promo__title">Faça seu home office aqui</h3>
+        <p>Troque o escritório pela mata. De segunda a sexta, a diária sai com 30% de desconto: R$ 399 em vez de R$ 570. Você trabalha com vista para a mata e faz a pausa do café na cachoeira.</p>
+        <small>Vale para as noites de segunda a quinta, a partir de 1º de janeiro de 2027. Não vale em feriados. Taxa de limpeza de R$ 100 por reserva.</small>
+      </div>
       <div class="channels reveal" id="channels">
         <span>Também estamos no</span>
         <a id="lnkAirbnb" target="_blank" rel="noopener">Airbnb</a>
@@ -356,6 +362,7 @@
           <span><i class="dot dot--sel"></i>Sua estadia</span>
           <span><i class="dot dot--off"></i>Indisponível</span>
           <span><i class="dot dot--hol"></i>Feriado</span>
+          <span><i class="dot dot--promo"></i>Home office −30%</span>
         </div>
       </div>
 
@@ -366,6 +373,7 @@
           <div><small>Noites</small><strong id="outNights">—</strong></div>
         </div>
         <div class="bform__total"><span>Total da estadia</span><strong id="outTotal">—</strong></div>
+        <p class="bform__break" id="outBreak"></p>
         <div class="bform__row">
           <label>Seu nome<input type="text" id="fName" autocomplete="name" placeholder="Como podemos te chamar?"></label>
           <label>Hóspedes

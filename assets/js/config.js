@@ -40,8 +40,25 @@ window.REFUGIO = {
      a noite de 24/12 é a que entra no dia 24 e sai no dia 25.
      Para mudar um feriado, acrescente ou tire a data da lista. */
   prices: {
-    normal: 530,
+    normal: 570,
     feriado: 1000,
+
+    // Taxa de limpeza cobrada uma vez por reserva (R$)
+    taxaLimpeza: 100,
+
+    /* Promoção Home Office: desconto nas noites de dias de semana.
+       diasDaSemana usa o dia em que a noite começa: 0 = domingo, 1 = segunda ... 6 = sábado.
+       [1,2,3,4] = noites de segunda a quinta (chega segunda, sai sexta).
+       Para incluir a noite de sexta, acrescente o 5. Feriados não entram na promoção.
+       Para encerrar, preencha "fim" (último dia com desconto) ou ponha ativa: false. */
+    homeOffice: {
+      ativa: true,
+      inicio: "2027-01-01",
+      fim: "",
+      desconto: 0.30,
+      diasDaSemana: [1, 2, 3, 4]
+    },
+
     feriados: [
       // Natal e Ano Novo 2026
       "2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01",

@@ -262,10 +262,25 @@
   const isBlocked = d => blocked.has(localKey(d));
   const P = C.prices || {};
   const feriados = new Set(P.feriados || []);
-  const nightPrice = d => (feriados.has(localKey(d)) ? P.feriado : P.normal) || 0;
+  const HO = P.homeOffice || {};
+  const limpeza = P.taxaLimpeza || 0;
+  const isPromo = d => {
+    if (!HO.ativa || feriados.has(localKey(d))) return false;
+    const k = localKey(d);
+    if (HO.inicio && k < HO.inicio) return false;
+    if (HO.fim && k > HO.fim) return false;
+    return (HO.diasDaSemana || []).includes(d.getDay());
+  };
+  const nightPrice = d => {
+    if (feriados.has(localKey(d))) return P.feriado || 0;
+    const base = P.normal || 0;
+    return isPromo(d) ? Math.round(base * (1 - (HO.desconto || 0))) : base;
+  };
   const brl = v => "R$ " + v.toLocaleString("pt-BR");
   const brlShort = v => "R$" + v.toLocaleString("pt-BR");
-  const stayTotal = (a, b) => { let t = 0; for (let d = new Date(a); d < b; d = addDays(d, 1)) t += nightPrice(d); return t; };
+  const nightsTotal = (a, b) => { let t = 0; for (let d = new Date(a); d < b; d = addDays(d, 1)) t += nightPrice(d); return t; };
+  const promoSaving = (a, b) => { let t = 0; for (let d = new Date(a); d < b; d = addDays(d, 1)) if (isPromo(d)) t += (P.normal || 0) - nightPrice(d); return t; };
+  const stayTotal = (a, b) => nightsTotal(a, b) + limpeza;
   const rangeHasBlock = (a, b) => { for (let d = new Date(a); d < b; d = addDays(d, 1)) if (isBlocked(d)) return true; return false; };
 
   function renderCal() {
@@ -288,6 +303,7 @@
         const price = !past && !off ? nightPrice(d) : 0;
         b.innerHTML = `<span class="cal__n">${n}</span>` + (price ? `<span class="cal__p">${brlShort(price)}</span>` : "");
         if (price && feriados.has(localKey(d))) b.classList.add("is-holiday");
+        if (price && isPromo(d)) b.classList.add("is-promo");
         if (past) b.disabled = true;
         if (off) { b.classList.add("is-off"); b.title = "Indisponível"; }
         if (+d === +today) b.classList.add("is-today");
@@ -325,6 +341,15 @@
     $("#outOut").textContent = co ? fmt(co) : "—";
     $("#outNights").textContent = ci && co ? Math.round((co - ci) / 864e5) : "—";
     $("#outTotal").textContent = ci && co ? brl(stayTotal(ci, co)) : "—";
+    const br = $("#outBreak");
+    if (br) {
+      if (ci && co) {
+        const eco = promoSaving(ci, co);
+        br.textContent = `Diárias ${brl(nightsTotal(ci, co))}` + (limpeza ? ` + taxa de limpeza ${brl(limpeza)}` : "") + (eco ? ` · desconto Home Office de ${brl(eco)} já aplicado` : "");
+      } else {
+        br.textContent = limpeza ? `Inclui a taxa de limpeza de ${brl(limpeza)} por reserva.` : "";
+      }
+    }
   }
   $("#calPrev").addEventListener("click", () => { viewM--; if (viewM < 0) { viewM = 11; viewY--; } renderCal(); });
   $("#calNext").addEventListener("click", () => { viewM++; if (viewM > 11) { viewM = 0; viewY++; } renderCal(); });
@@ -355,7 +380,11 @@
     let text = `Olá! ${name ? "Meu nome é " + name + " e " : ""}quero fazer uma reserva no Refúgio Pinheirinho.\n\n`;
     if (ci && co) {
       const n = Math.round((co - ci) / 864e5);
-      text += `📅 Check-in: ${fmtFull(ci)}\n📅 Check-out: ${fmtFull(co)}\n🌙 ${n} noite${n > 1 ? "s" : ""}\n💰 Valor pelo site: ${brl(stayTotal(ci, co))}\n`;
+      const eco = promoSaving(ci, co);
+      text += `📅 Check-in: ${fmtFull(ci)}\n📅 Check-out: ${fmtFull(co)}\n🌙 ${n} noite${n > 1 ? "s" : ""}\n`;
+      text += `💰 Diárias: ${brl(nightsTotal(ci, co))}${eco ? ` (com desconto Home Office de ${brl(eco)})` : ""}\n`;
+      if (limpeza) text += `🧹 Taxa de limpeza: ${brl(limpeza)}\n`;
+      text += `💰 Total pelo site: ${brl(stayTotal(ci, co))}\n`;
     } else if (ci) {
       text += `📅 Chegada: ${fmtFull(ci)} (saída a combinar)\n`;
     } else {
